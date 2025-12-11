@@ -1,0 +1,32 @@
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Storage
+storage/users/*
+storage/temp/*
+!storage/users/.gitkeep
+!storage/temp/.gitkeep
+
+# Logs
+logs/*.log
+*.log
+
+# Environment
+.env
+
+# Database
+*.db
+*.sqlite
