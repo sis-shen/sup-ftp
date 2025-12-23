@@ -65,5 +65,17 @@ export const fileAPI = {
       url: `/api/files/info/${fileId}`,
       method: 'get'
     })
+  },
+
+  // 更新文件权限
+  updatePermissions(fileId, permissions, isPublic) {
+    return request({
+      url: `/api/files/permissions/${fileId}`,
+      method: 'put',
+      data: {
+        permissions,
+        is_public: isPublic
+      }
+    })
   }
 }

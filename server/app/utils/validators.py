@@ -20,20 +20,15 @@ def validate_username(username: str) -> tuple:
 
 def validate_password(password: str) -> tuple:
     """
-    验证密码强度
-    规则：至少8位，包含字母和数字
+    验证密码
+    规则：只需要非空即可（已取消复杂度限制）
     """
     if not password:
         return False, "密码不能为空"
 
-    if len(password) < 8:
-        return False, "密码长度至少为8位"
-
-    if not re.search(r'[a-zA-Z]', password):
-        return False, "密码必须包含字母"
-
-    if not re.search(r'[0-9]', password):
-        return False, "密码必须包含数字"
+    # 可选：设置最小长度（如果需要）
+    # if len(password) < 3:
+    #     return False, "密码长度至少为3位"
 
     return True, ""
 

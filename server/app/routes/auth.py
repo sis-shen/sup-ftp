@@ -65,7 +65,7 @@ def login():
 @jwt_required()
 def logout():
     """用户登出"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     # 记录审计日志
     log_audit(user_id, 'logout', 'user', user_id, {}, 'success')
@@ -76,7 +76,7 @@ def logout():
 @jwt_required()
 def change_password():
     """修改密码"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
 
     if not data or 'old_password' not in data or 'new_password' not in data:

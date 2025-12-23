@@ -3,20 +3,19 @@ from datetime import timedelta
 
 class Config:
     """应用配置类"""
-    # 基础配置
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
+    # 基础配置 - 直接硬编码
+    SECRET_KEY = 'dev-secret-key-for-course-project'
     BASE_DIR = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 
-    # 数据库配置
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'mysql+pymysql://userfs:userfs@123@localhost:3306/file_system?charset=utf8mb4'
+    # 数据库配置 - 硬编码
+    SQLALCHEMY_DATABASE_URI = 'mysql+pymysql://userfs:userfs%40123@localhost:3306/file_system?charset=utf8mb4'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = False
     SQLALCHEMY_POOL_SIZE = 20  # 连接池大小
     SQLALCHEMY_MAX_OVERFLOW = 10  # 超过连接池大小外最多创建的连接数
 
-    # JWT配置
-    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY') or 'jwt-secret-key-change-in-production'
+    # JWT配置 - 硬编码
+    JWT_SECRET_KEY = 'jwt-secret-key-for-course-project'
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
     JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=7)
 
@@ -40,8 +39,8 @@ class Config:
     LOG_MAX_BYTES = 10 * 1024 * 1024  # 10MB
     LOG_BACKUP_COUNT = 10
 
-    # CORS配置
-    CORS_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:8080').split(',')
+    # CORS配置 - 硬编码
+    CORS_ORIGINS = ['http://localhost:8080', 'http://localhost:3000', 'http://127.0.0.1:8080']
 
     # 分页配置
     DEFAULT_PAGE_SIZE = 20

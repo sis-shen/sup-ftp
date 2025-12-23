@@ -9,7 +9,7 @@ bp = Blueprint('user', __name__, url_prefix='/api/user')
 @jwt_required()
 def get_user_info():
     """获取用户信息"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     user = User.query.get(user_id)
 
@@ -22,7 +22,7 @@ def get_user_info():
 @jwt_required()
 def update_user_info():
     """更新用户信息"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
 
     user = User.query.get(user_id)
@@ -49,7 +49,7 @@ def update_user_info():
 @jwt_required()
 def get_storage_info():
     """获取存储空间信息"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     user = User.query.get(user_id)
 

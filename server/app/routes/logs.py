@@ -13,7 +13,7 @@ bp = Blueprint('logs', __name__, url_prefix='/api/logs')
 @jwt_required()
 def query_logs():
     """查询操作日志"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     # 获取参数
     start_date = request.args.get('start_date', None)
@@ -62,7 +62,7 @@ def query_logs():
 @jwt_required()
 def export_logs():
     """导出操作日志"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     # 获取参数
     start_date = request.args.get('start_date', None)
@@ -139,7 +139,7 @@ def export_logs():
 @jwt_required()
 def get_stats():
     """获取日志统计"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     # 获取今日操作总数
     today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)

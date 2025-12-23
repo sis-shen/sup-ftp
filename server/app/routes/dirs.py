@@ -12,7 +12,7 @@ bp = Blueprint('dirs', __name__, url_prefix='/api/dirs')
 @jwt_required()
 def create_directory():
     """创建目录"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
 
     if not data or 'dirname' not in data:
@@ -83,7 +83,7 @@ def create_directory():
 @jwt_required()
 def delete_directory():
     """删除目录"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.get_json()
 
     if not data or 'dir_id' not in data:
@@ -95,6 +95,14 @@ def delete_directory():
 
     if not directory:
         return jsonify({'error': '目录不存在'}), 404
+
+    # 检查删除权限
+    if not directory.has_permission('d'):
+        log_audit(user_id, 'delete_directory', 'directory', dir_id, {
+            'dirname': directory.dirname,
+            'error': '没有删除权限'
+        }, 'failed')
+        return jsonify({'error': '没有删除权限'}), 403
 
     try:
         # 递归删除子目录和文件（通过cascade）
@@ -115,7 +123,7 @@ def delete_directory():
 @jwt_required()
 def get_directory_tree():
     """获取目录树"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     # 获取根目录
     root_dirs = Directory.query.filter_by(
@@ -133,7 +141,7 @@ def get_directory_tree():
 @jwt_required()
 def list_directory(dir_id):
     """列出目录内容"""
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
 
     directory = Directory.query.filter_by(id=dir_id, user_id=user_id).first()
 
@@ -159,3 +167,55 @@ def list_directory(dir_id):
         'subdirs': [d.to_dict() for d in subdirs],
         'files': [f.to_dict() for f in files]
     }), 200
+
+@bp.route('/permissions/<int:dir_id>', methods=['PUT'])
+@jwt_required()
+def update_permissions(dir_id):
+    """更新目录权限"""
+    user_id = int(get_jwt_identity())
+    data = request.get_json()
+
+    if not data or 'permissions' not in data:
+        return jsonify({'error': '缺少权限参数'}), 400
+
+    permissions = data['permissions']
+
+    # 验证权限格式
+    valid_perms = set('rwd')
+    if not all(p in valid_perms for p in permissions):
+        return jsonify({'error': '无效的权限字符，只能使用 r(读) w(写) d(删除)'}), 400
+
+    # 查找目录
+    directory = Directory.query.filter_by(id=dir_id, user_id=user_id).first()
+
+    if not directory:
+        return jsonify({'error': '目录不存在'}), 404
+
+    try:
+        # 更新权限
+        old_permissions = directory.permissions
+        directory.permissions = permissions
+
+        # 更新is_public字段（如果提供）
+        if 'is_public' in data:
+            directory.is_public = data['is_public']
+
+        db.session.commit()
+
+        log_audit(user_id, 'update_permissions', 'directory', dir_id, {
+            'old_permissions': old_permissions,
+            'new_permissions': permissions,
+            'is_public': directory.is_public
+        }, 'success')
+
+        return jsonify({
+            'message': '权限更新成功',
+            'directory': directory.to_dict()
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+        log_audit(user_id, 'update_permissions', 'directory', dir_id, {
+            'error': str(e)
+        }, 'failed')
+        return jsonify({'error': str(e)}), 500

@@ -2,9 +2,9 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '../router'
 
-// 创建axios实例
+// 创建axios实例 - 直接硬编码API地址
 const request = axios.create({
-  baseURL: process.env.VUE_APP_API_URL || 'http://localhost:5000',
+  baseURL: 'http://localhost:5000',
   timeout: 30000
 })
 

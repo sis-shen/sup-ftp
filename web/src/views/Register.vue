@@ -15,7 +15,7 @@
           <el-input
             v-model="registerForm.password"
             type="password"
-            placeholder="密码（至少8位，包含字母和数字）"
+            placeholder="请输入密码"
             prefix-icon="Lock"
             size="large"
             show-password
@@ -86,12 +86,6 @@ const validateUsername = (rule, value, callback) => {
 const validatePassword = (rule, value, callback) => {
   if (!value) {
     callback(new Error('请输入密码'))
-  } else if (value.length < 8) {
-    callback(new Error('密码长度至少为8位'))
-  } else if (!/[a-zA-Z]/.test(value)) {
-    callback(new Error('密码必须包含字母'))
-  } else if (!/[0-9]/.test(value)) {
-    callback(new Error('密码必须包含数字'))
   } else {
     callback()
   }

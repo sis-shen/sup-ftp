@@ -1,10 +1,12 @@
 import { defineStore } from 'pinia'
 import { fileAPI } from '../api/file'
+import { directoryAPI } from '../api/directory'
 import { ElMessage } from 'element-plus'
 
 export const useFileStore = defineStore('file', {
   state: () => ({
     files: [],
+    directories: [],
     currentPath: '/',
     currentDirId: null,
     selectedFiles: [],
@@ -12,18 +14,35 @@ export const useFileStore = defineStore('file', {
   }),
 
   actions: {
-    // 获取文件列表
+    // 获取文件和目录列表
     async fetchFiles(params = {}) {
       this.loading = true
       try {
-        const response = await fileAPI.list({
-          path: this.currentPath,
-          parent_dir_id: this.currentDirId,
-          ...params
-        })
-        this.files = response.files
-        this.currentPath = response.current_path
-        return response
+        // 同时获取文件列表和目录列表
+        const [fileResponse, dirResponse] = await Promise.all([
+          fileAPI.list({
+            path: this.currentPath,
+            parent_dir_id: this.currentDirId,
+            ...params
+          }),
+          this.currentDirId
+            ? directoryAPI.list(this.currentDirId)
+            : directoryAPI.tree()
+        ])
+
+        this.files = fileResponse.files
+        this.currentPath = fileResponse.current_path
+
+        // 处理目录数据
+        if (this.currentDirId && dirResponse.subdirs) {
+          this.directories = dirResponse.subdirs
+        } else if (dirResponse.tree) {
+          this.directories = dirResponse.tree
+        } else {
+          this.directories = []
+        }
+
+        return { files: fileResponse, directories: dirResponse }
       } catch (error) {
         console.error('Fetch files error:', error)
         return null

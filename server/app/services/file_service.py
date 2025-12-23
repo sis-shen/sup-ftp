@@ -170,9 +170,33 @@ class FileService:
         if keyword:
             query = query.filter(File.filename.like(f'%{keyword}%'))
 
-        # 文件类型过滤
+        # 文件类型过滤 - 支持类型类别
         if file_type:
-            query = query.filter(File.file_type.like(f'{file_type}%'))
+            type_mapping = {
+                'image': ['image/%'],
+                'document': ['application/pdf', 'application/msword',
+                            'application/vnd.openxmlformats-officedocument%',
+                            'text/%'],
+                'video': ['video/%'],
+                'audio': ['audio/%'],
+                'archive': ['application/zip', 'application/x-rar%',
+                           'application/x-7z%', 'application/x-tar%',
+                           'application/gzip'],
+                'code': ['text/x-%', 'application/javascript',
+                        'application/json', 'application/xml']
+            }
+
+            if file_type in type_mapping:
+                # 使用 OR 条件匹配多个 MIME 类型
+                type_conditions = []
+                for mime_pattern in type_mapping[file_type]:
+                    type_conditions.append(File.file_type.like(mime_pattern))
+
+                from sqlalchemy import or_
+                query = query.filter(or_(*type_conditions))
+            else:
+                # 如果不是预定义类型，直接按 MIME 类型匹配
+                query = query.filter(File.file_type.like(f'{file_type}%'))
 
         # 大小范围过滤
         if size_range:

@@ -20,11 +20,16 @@ export const directoryAPI = {
   },
 
   // 获取目录树
-  getTree() {
+  tree() {
     return request({
       url: '/api/dirs/tree',
       method: 'get'
     })
+  },
+
+  // 获取目录树（别名）
+  getTree() {
+    return this.tree()
   },
 
   // 列出目录内容
@@ -32,6 +37,18 @@ export const directoryAPI = {
     return request({
       url: `/api/dirs/list/${dirId}`,
       method: 'get'
+    })
+  },
+
+  // 更新目录权限
+  updatePermissions(dirId, permissions, isPublic) {
+    return request({
+      url: `/api/dirs/permissions/${dirId}`,
+      method: 'put',
+      data: {
+        permissions,
+        is_public: isPublic
+      }
     })
   }
 }

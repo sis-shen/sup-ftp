@@ -998,13 +998,19 @@ GitHub仓库: [项目地址]
    pip install -r requirements.txt
 
 2. 配置数据库
-   创建MySQL数据库: CREATE DATABASE file_system;
-   修改config.py中的数据库连接信息
+   创建MySQL数据库和用户:
+   ```sql
+   CREATE DATABASE file_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'userfs'@'localhost' IDENTIFIED BY 'userfs@123';
+   GRANT ALL PRIVILEGES ON file_system.* TO 'userfs'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
    初始化数据库: python init_db.py
 
 3. 配置环境变量
    export SECRET_KEY=your-secret-key
-   export DATABASE_URL=mysql://user:pass@localhost/file_system
+   export JWT_SECRET_KEY=your-jwt-secret-key
+   export DATABASE_URL=mysql+pymysql://userfs:userfs@123@localhost:3306/file_system?charset=utf8mb4
 
 4. 启动服务器
    开发环境: python run.py

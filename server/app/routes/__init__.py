@@ -1,4 +1,3 @@
 # Routes package
-from app.routes import auth, files, dirs, user, logs
+# 空的 __init__.py，让 Flask 自己导入蓝图
 
-__all__ = ['auth', 'files', 'dirs', 'user', 'logs']
