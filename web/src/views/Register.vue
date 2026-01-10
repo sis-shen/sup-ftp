@@ -216,9 +216,14 @@ const handleRegister = async () => {
 .links a {
   color: #667eea;
   text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-block;
+  padding: 5px;
 }
 
 .links a:hover {
   text-decoration: underline;
+  color: #4c5fd7;
 }
 </style>

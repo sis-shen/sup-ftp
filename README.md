@@ -124,7 +124,8 @@
 ### 客户端界面原型绘制
 
 **登录界面**
-<!-- 登录界面截图或原型图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601051958373.webp)![img.png](img.png)
+
 **界面元素说明**：
 - 顶部：系统Logo和标题"网络文件系统"
 - 中央登录卡片：
@@ -136,9 +137,9 @@
 - 背景：渐变色或科技感图片
 - 响应式设计：适配不同屏幕尺寸
 
-<!-- 注册界面截图或原型图 -->
 
 **注册界面**
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052012863.webp)
 **界面元素说明**：
 - 顶部：系统Logo和标题"网络文件系统 - 注册新账号"
 - 中央注册卡片：
@@ -156,7 +157,7 @@
   - 前端验证+后端二次验证
 
 **主文件管理界面**
-<!-- 主界面截图或原型图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052047610.webp)
 **界面元素说明**：
 - 顶栏：系统名称、面包屑导航、搜索框、用户头像菜单（设置、登出）
 - 左侧边栏（宽度200-250px）：
@@ -177,7 +178,7 @@
 - 底部状态栏：已选文件数、总文件数、存储空间使用情况
 
 **文件上传/下载界面**
-<!-- 传输界面截图或原型图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052019503.webp)
 **界面元素说明**：
 - 上传区域：
   - 虚线框拖拽区域（"拖拽文件到此处或点击上传"）
@@ -191,27 +192,11 @@
   - 操作按钮：打开文件夹、重新下载、删除记录
 - 传输统计：当前速度、已传输/总大小
 
-**文件搜索界面**
-<!-- 搜索界面截图或原型图 -->
-**界面元素说明**：
-- 搜索栏（顶部）：
-  - 搜索输入框（支持实时搜索提示）
-  - 高级筛选按钮
-- 高级筛选面板（展开后）：
-  - 文件类型选择（文档、图片、视频、音频、其他）
-  - 文件大小范围滑块
-  - 修改日期范围选择器
-  - 搜索范围选择（当前目录/全部文件）
-- 搜索结果区域：
-  - 结果统计："找到 X 个结果"
-  - 文件列表（与主界面类似，关键词高亮显示）
-  - 路径显示（每个结果显示完整路径）
-  - 快速操作：打开所在文件夹、下载、删除
-- 搜索历史（下拉）：显示最近的搜索记录
 
-<!-- 审计日志界面截图或原型图 -->
 
 **审计日志界面**
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601051957548.webp)
+
 **界面元素说明**：
 - 顶栏：页面标题"操作审计日志"、导出日志按钮、返回按钮
 - 筛选工具栏：
@@ -267,7 +252,6 @@
 ### 后端架构设计
 
 **系统架构图**
-<!-- 系统架构图 -->
 ```
 系统采用三层架构：
 
@@ -500,74 +484,644 @@ client/                   # 前端项目根目录
 ## 接口界面
 
 **登录界面**
-<!-- 实际界面截图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601051958373.webp)![img.png](img.png)
 
 **注册界面**
-<!-- 实际界面截图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052012863.webp)
 
 **文件浏览界面**
-<!-- 实际界面截图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052012863.webp)
 
 **文件上传界面**
-<!-- 实际界面截图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052019503.webp)
 
-**文件下载界面**
-<!-- 实际界面截图 -->
 
 **审计日志界面**
-<!-- 实际界面截图 -->
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601051957548.webp)
+
 
 ## 设计框图
 
 **系统整体流程图**
-<!-- 系统整体工作流程图 -->
 
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052114105.webp)
 **用户登录流程图**
-<!-- 登录认证流程图 -->
-
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052112337.webp)
 **文件上传流程图**
-<!-- 文件上传详细流程图 -->
 
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052124843.webp)
 **文件下载流程图**
-<!-- 文件下载详细流程图 -->
+
+![](https://picbed0521.oss-cn-shanghai.aliyuncs.com/blogpic/202601052127322.webp)
 
 ## 必要的关键代码及流程图
 
 **用户认证关键代码**
 
 ```python
-<!-- 用户认证实现代码 -->
+# server/app/services/auth_service.py
+from app import db, bcrypt
+from app.models.user import User
+from flask_jwt_extended import create_access_token, create_refresh_token
+import os
+
+class AuthService:
+    """认证服务类"""
+
+    @staticmethod
+    def register(username, password):
+        """用户注册"""
+        try:
+            # 验证用户名和密码
+            is_valid, msg = validate_username(username)
+            if not is_valid:
+                return False, msg, None
+
+            # 检查用户名是否已存在
+            if User.query.filter_by(username=username).first():
+                return False, "用户名已存在", None
+
+            # 使用bcrypt加密密码
+            password_hash = bcrypt.generate_password_hash(password).decode('utf-8')
+
+            # 创建用户
+            user = User(username=username, password_hash=password_hash)
+            db.session.add(user)
+            db.session.commit()
+
+            # 创建用户存储目录
+            user_storage_path = os.path.join(
+                current_app.config['UPLOAD_FOLDER'],
+                str(user.id)
+            )
+            os.makedirs(user_storage_path, exist_ok=True)
+
+            return True, "注册成功", user
+        except Exception as e:
+            db.session.rollback()
+            return False, f"注册失败: {str(e)}", None
+
+    @staticmethod
+    def login(username, password):
+        """用户登录"""
+        try:
+            # 查找用户
+            user = User.query.filter_by(username=username).first()
+            if not user:
+                return False, "用户名或密码错误", None
+
+            # 验证密码（使用bcrypt）
+            if not bcrypt.check_password_hash(user.password_hash, password):
+                return False, "用户名或密码错误", None
+
+            # 生成JWT token
+            access_token = create_access_token(identity=str(user.id))
+            refresh_token = create_refresh_token(identity=str(user.id))
+
+            tokens = {
+                'access_token': access_token,
+                'refresh_token': refresh_token,
+                'user_info': user.to_dict()
+            }
+
+            return True, "登录成功", tokens
+        except Exception as e:
+            return False, f"登录失败: {str(e)}", None
 ```
 
 **文件加密关键代码**
 
 ```python
-<!-- 传输加密实现代码 -->
-<!-- 存储加密实现代码 -->
+# server/app/utils/crypto.py
+import os
+import hashlib
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.backends import default_backend
+import base64
+
+def generate_key(password: str, salt: bytes = None) -> tuple:
+    """生成加密密钥 - 使用PBKDF2密钥派生函数"""
+    if salt is None:
+        salt = os.urandom(16)  # 生成随机盐值
+
+    # 使用PBKDF2派生密钥
+    kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=salt,
+        iterations=100000,  # 迭代次数
+        backend=default_backend()
+    )
+    key = base64.urlsafe_b64encode(kdf.derive(password.encode()))
+    return key, salt
+
+def encrypt_file(file_path: str, password: str) -> bool:
+    """存储加密 - 使用AES-256加密文件"""
+    try:
+        # 生成加密密钥
+        key, salt = generate_key(password)
+        fernet = Fernet(key)
+
+        # 读取原始文件
+        with open(file_path, 'rb') as file:
+            original = file.read()
+
+        # 加密文件内容
+        encrypted = fernet.encrypt(original)
+
+        # 写入加密文件（盐值 + 加密数据）
+        with open(file_path + '.enc', 'wb') as encrypted_file:
+            encrypted_file.write(salt)      # 先写入盐值
+            encrypted_file.write(encrypted) # 再写入加密数据
+
+        # 删除原文件，重命名加密文件
+        os.remove(file_path)
+        os.rename(file_path + '.enc', file_path)
+        return True
+    except Exception as e:
+        print(f"Encryption error: {e}")
+        return False
+
+def decrypt_file(file_path: str, password: str) -> bool:
+    """存储解密 - 解密加密的文件"""
+    try:
+        # 读取加密文件
+        with open(file_path, 'rb') as encrypted_file:
+            salt = encrypted_file.read(16)      # 读取盐值
+            encrypted = encrypted_file.read()    # 读取加密数据
+
+        # 使用相同的盐值生成密钥
+        key, _ = generate_key(password, salt)
+        fernet = Fernet(key)
+
+        # 解密数据
+        decrypted = fernet.decrypt(encrypted)
+
+        # 写入解密文件
+        with open(file_path + '.dec', 'wb') as decrypted_file:
+            decrypted_file.write(decrypted)
+
+        os.remove(file_path)
+        os.rename(file_path + '.dec', file_path)
+        return True
+    except Exception as e:
+        print(f"Decryption error: {e}")
+        return False
+
+def calculate_md5(file_path: str) -> str:
+    """计算文件MD5值 - 用于完整性验证"""
+    hash_md5 = hashlib.md5()
+    try:
+        with open(file_path, 'rb') as f:
+            # 分块读取，避免大文件内存溢出
+            for chunk in iter(lambda: f.read(4096), b""):
+                hash_md5.update(chunk)
+        return hash_md5.hexdigest()
+    except Exception as e:
+        print(f"MD5 calculation error: {e}")
+        return None
+```
+
+**传输加密配置**
+```python
+# 传输加密通过HTTPS实现
+# 1. 生成SSL证书（开发环境可使用自签名证书）
+# 2. Flask应用配置SSL
+if __name__ == '__main__':
+    # 生产环境使用Nginx反向代理配置HTTPS
+    # 开发环境可以直接指定证书
+    app.run(
+        host='0.0.0.0',
+        port=5000,
+        ssl_context=('cert.pem', 'key.pem')  # SSL证书和私钥
+    )
 ```
 
 **文件上传关键代码**
 
 ```python
-<!-- 服务器端文件上传处理代码 -->
+# server/app/routes/files.py
+@bp.route('/upload', methods=['POST'])
+@jwt_required()
+def upload_file():
+    """上传文件接口"""
+    user_id = int(get_jwt_identity())
+
+    # 验证文件是否存在
+    if 'file' not in request.files:
+        return jsonify({'error': '没有文件'}), 400
+
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'error': '文件名为空'}), 400
+
+    # 获取参数
+    parent_dir_id = request.form.get('parent_dir_id', None, type=int)
+    relative_path = request.form.get('path', '')
+
+    # 保存文件
+    file_record, error = FileService.save_uploaded_file(
+        file, user_id, parent_dir_id, relative_path
+    )
+
+    if file_record:
+        # 记录审计日志
+        log_audit(user_id, 'upload', 'file', file_record.id, {
+            'filename': file_record.filename,
+            'size': file_record.file_size
+        }, 'success')
+
+        return jsonify({
+            'message': '上传成功',
+            'file': file_record.to_dict()
+        }), 201
+    else:
+        log_audit(user_id, 'upload', 'file', None, {
+            'filename': file.filename,
+            'error': error
+        }, 'failed')
+        return jsonify({'error': error}), 400
+
+# server/app/services/file_service.py
+@staticmethod
+def save_uploaded_file(file, user_id, parent_dir_id=None, relative_path=''):
+    """保存上传的文件"""
+    try:
+        # 1. 验证文件名
+        is_valid, safe_name = validate_filename(file.filename)
+        if not is_valid:
+            return None, safe_name
+
+        # 2. 生成UUID文件名避免冲突
+        file_ext = os.path.splitext(safe_name)[1]
+        stored_name = f"{uuid.uuid4()}{file_ext}"
+
+        # 3. 获取用户存储路径
+        user_path = FileService.get_user_storage_path(user_id)
+        file_storage_path = os.path.join(user_path, stored_name)
+
+        # 4. 保存文件到磁盘
+        file.save(file_storage_path)
+
+        # 5. 计算文件大小和MD5校验值
+        file_size = os.path.getsize(file_storage_path)
+        md5_hash = calculate_md5(file_storage_path)
+
+        # 6. 检查用户配额
+        user = User.query.get(user_id)
+        if user.storage_used + file_size > user.storage_quota:
+            os.remove(file_storage_path)
+            return None, "存储空间不足"
+
+        # 7. 创建数据库记录
+        file_record = File(
+            user_id=user_id,
+            filename=safe_name,
+            stored_name=stored_name,
+            file_path=stored_name,
+            file_size=file_size,
+            file_type=file.content_type,
+            md5_hash=md5_hash,
+            parent_dir_id=parent_dir_id
+        )
+
+        db.session.add(file_record)
+
+        # 8. 更新用户存储使用量
+        user.storage_used += file_size
+        db.session.commit()
+
+        return file_record, None
+
+    except Exception as e:
+        db.session.rollback()
+        # 清理临时文件
+        if os.path.exists(file_storage_path):
+            os.remove(file_storage_path)
+        return None, str(e)
 ```
 
 **文件下载关键代码**
 
 ```python
-<!-- 服务器端文件下载处理代码 -->
+# server/app/routes/files.py
+@bp.route('/download/<int:file_id>', methods=['GET'])
+@jwt_required()
+def download_file(file_id):
+    """下载文件接口"""
+    user_id = int(get_jwt_identity())
+
+    # 1. 获取文件记录并验证权限
+    file_record = File.query.filter_by(
+        id=file_id,
+        user_id=user_id,
+        deleted_at=None
+    ).first()
+
+    if not file_record:
+        return jsonify({'error': '文件不存在'}), 404
+
+    # 2. 检查读取权限
+    if not file_record.has_permission('r'):
+        log_audit(user_id, 'download', 'file', file_id, {
+            'filename': file_record.filename,
+            'error': '没有读取权限'
+        }, 'failed')
+        return jsonify({'error': '没有读取权限'}), 403
+
+    # 3. 获取文件物理路径
+    file_path = FileService.get_file_path(file_id, user_id)
+
+    if not file_path or not os.path.exists(file_path):
+        return jsonify({'error': '文件不存在'}), 404
+
+    # 4. 记录审计日志
+    log_audit(user_id, 'download', 'file', file_id, {
+        'filename': file_record.filename
+    }, 'success')
+
+    # 5. 使用send_file流式传输文件
+    # 支持断点续传（Range请求）
+    return send_file(
+        file_path,
+        as_attachment=True,           # 作为附件下载
+        download_name=file_record.filename  # 原始文件名
+    )
+
+# Flask send_file自动处理以下功能:
+# - 设置正确的Content-Type
+# - 设置Content-Disposition头
+# - 支持Range请求（断点续传）
+# - 流式传输（不会一次性加载到内存）
 ```
 
 **客户端GUI关键代码**
 
-```python
-<!-- 客户端文件管理器实现代码 -->
+```vue
+<!-- web/src/views/Files.vue -->
+<template>
+  <div class="files-container">
+    <!-- 工具栏 -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <el-button type="primary" :icon="Upload" @click="showUploadDialog = true">
+          上传文件
+        </el-button>
+        <el-button :icon="FolderAdd" @click="showCreateDirDialog = true">
+          新建文件夹
+        </el-button>
+        <el-button
+          :icon="Delete"
+          :disabled="fileStore.selectedFiles.length === 0"
+          @click="handleDeleteSelected">
+          删除
+        </el-button>
+      </div>
+      <div class="toolbar-right">
+        <el-input
+          v-model="searchKeyword"
+          placeholder="搜索文件"
+          @keyup.enter="handleSearch">
+        </el-input>
+      </div>
+    </div>
+
+    <!-- 文件列表 -->
+    <el-table
+      :data="[...fileStore.directories, ...fileStore.files]"
+      v-loading="fileStore.loading"
+      @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" />
+      <el-table-column label="名称" prop="filename">
+        <template #default="{ row }">
+          <div @click="handleItemClick(row)">
+            <el-icon v-if="row.dirname"><Folder /></el-icon>
+            <el-icon v-else><Document /></el-icon>
+            <span>{{ row.dirname || row.filename }}</span>
+          </div>
+        </template>
+      </el-table-column>
+      <el-table-column label="大小" width="120">
+        <template #default="{ row }">
+          {{ row.file_size_human || '-' }}
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" width="280">
+        <template #default="{ row }">
+          <el-button size="small" @click="handleDownload(row)">下载</el-button>
+          <el-button size="small" @click="handleRename(row)">重命名</el-button>
+          <el-button size="small" type="danger" @click="handleDelete(row)">删除</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <!-- 上传对话框 -->
+    <el-dialog v-model="showUploadDialog" title="上传文件">
+      <el-upload
+        drag
+        :auto-upload="false"
+        :on-change="handleFileChange">
+        <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+        <div>拖拽文件到此处或<em>点击上传</em></div>
+      </el-upload>
+      <template #footer>
+        <el-button @click="showUploadDialog = false">取消</el-button>
+        <el-button type="primary" @click="handleUpload" :loading="uploading">
+          确定上传
+        </el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useFileStore } from '../store/file'
+import { fileAPI } from '../api/file'
+import { ElMessage, ElMessageBox } from 'element-plus'
+
+const fileStore = useFileStore()
+const showUploadDialog = ref(false)
+const uploading = ref(false)
+const fileList = ref([])
+const searchKeyword = ref('')
+
+onMounted(() => {
+  fileStore.fetchFiles()  // 加载文件列表
+})
+
+// 文件上传处理
+const handleUpload = async () => {
+  if (fileList.value.length === 0) {
+    ElMessage.warning('请选择文件')
+    return
+  }
+
+  uploading.value = true
+  try {
+    const file = fileList.value[0].raw
+    // 调用store中的上传方法，传入进度回调
+    await fileStore.uploadFile(file, (progressEvent) => {
+      const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+      console.log('Upload progress:', percent)
+    })
+    showUploadDialog.value = false
+    fileList.value = []
+    ElMessage.success('上传成功')
+  } catch (error) {
+    ElMessage.error('上传失败')
+  } finally {
+    uploading.value = false
+  }
+}
+
+// 文件下载处理
+const handleDownload = (file) => {
+  fileStore.downloadFile(file)
+}
+
+// 文件删除处理
+const handleDelete = async (file) => {
+  try {
+    await ElMessageBox.confirm('确定要删除该文件吗？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    await fileStore.deleteFiles([file.id])
+    ElMessage.success('删除成功')
+  } catch (error) {
+    // 用户取消操作
+  }
+}
+
+// 文件搜索处理
+const handleSearch = () => {
+  if (searchKeyword.value) {
+    fileStore.searchFiles(searchKeyword.value)
+  } else {
+    fileStore.fetchFiles()
+  }
+}
+</script>
 ```
 
 **审计日志关键代码**
 
 ```python
-<!-- 操作记录追踪实现代码 -->
+# server/app/utils/logger.py
+import logging
+import json
+from flask import request, has_request_context
+from app import db
+from app.models.log import AuditLog
+
+def log_audit(user_id, action, resource_type=None, resource_id=None,
+              details=None, status='success'):
+    """
+    记录审计日志
+
+    :param user_id: 用户ID
+    :param action: 操作类型 (login, upload, download, delete等)
+    :param resource_type: 资源类型 (file, directory, user)
+    :param resource_id: 资源ID
+    :param details: 详细信息（字典）
+    :param status: 状态 (success, failed)
+    """
+    try:
+        ip_address = None
+        user_agent = None
+
+        # 获取请求上下文信息
+        if has_request_context():
+            # 获取客户端IP地址（考虑代理情况）
+            if request.headers.get('X-Forwarded-For'):
+                ip_address = request.headers.get('X-Forwarded-For').split(',')[0]
+            elif request.headers.get('X-Real-IP'):
+                ip_address = request.headers.get('X-Real-IP')
+            else:
+                ip_address = request.remote_addr
+
+            # 获取User-Agent
+            user_agent = request.headers.get('User-Agent', '')[:255]
+
+        # 创建审计日志记录
+        log = AuditLog(
+            user_id=user_id,
+            action=action,
+            resource_type=resource_type,
+            resource_id=resource_id,
+            details=json.dumps(details) if details else None,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            status=status
+        )
+
+        # 写入数据库
+        db.session.add(log)
+        db.session.commit()
+
+        return True
+    except Exception as e:
+        print(f"Audit log error: {e}")
+        db.session.rollback()
+        return False
+
+# server/app/routes/logs.py
+@bp.route('/query', methods=['GET'])
+@jwt_required()
+def query_logs():
+    """查询操作日志"""
+    user_id = int(get_jwt_identity())
+
+    # 获取查询参数
+    start_date = request.args.get('start_date')
+    end_date = request.args.get('end_date')
+    action_type = request.args.get('action_type')
+    page = request.args.get('page', 1, type=int)
+    limit = request.args.get('limit', 20, type=int)
+
+    # 构建查询
+    query = AuditLog.query.filter_by(user_id=user_id)
+
+    # 时间范围过滤
+    if start_date:
+        query = query.filter(AuditLog.created_at >= start_date)
+    if end_date:
+        query = query.filter(AuditLog.created_at <= end_date)
+
+    # 操作类型过滤
+    if action_type:
+        query = query.filter_by(action=action_type)
+
+    # 分页
+    pagination = query.order_by(AuditLog.created_at.desc()).paginate(
+        page=page, per_page=limit, error_out=False
+    )
+
+    logs = [log.to_dict() for log in pagination.items]
+
+    return jsonify({
+        'logs': logs,
+        'total': pagination.total,
+        'page': page,
+        'pages': pagination.pages
+    }), 200
+
+# 使用示例：在文件上传时记录日志
+log_audit(
+    user_id=user_id,
+    action='upload',
+    resource_type='file',
+    resource_id=file_record.id,
+    details={
+        'filename': file_record.filename,
+        'size': file_record.file_size
+    },
+    status='success'
+)
 ```
 
 # 调试
